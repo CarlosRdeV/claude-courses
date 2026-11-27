@@ -1,0 +1,33 @@
+{
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "name": "claude-platform-101",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx --env-file=.env.local src/index.ts",
+    "compare": "tsx --env-file=.env.local src/compareModels.ts",
+    "weather": "tsx --env-file=.env.local src/weatherAgent.ts",
+    "two-tools": "tsx --env-file=.env.local src/twoToolsAgent.ts",
+    "runner": "tsx --env-file=.env.local src/toolRunnerAgent.ts",
+    "thinking": "tsx --env-file=.env.local src/thinkingLab.ts",
+    "server-tools": "tsx --env-file=.env.local src/serverTools.ts",
+    "skill:create": "tsx --env-file=.env.local src/skills/createSkill.ts",
+    "skill:use": "tsx --env-file=.env.local src/skills/useSkill.ts",
+    "mcp": "tsx --env-file=.env.local src/mcpConnector.ts",
+    "compaction": "tsx --env-file=.env.local src/compaction.ts",
+    "context": "tsx --env-file=.env.local src/contextAnatomy.ts",
+    "agent:setup": "tsx --env-file=.env.local src/managed/setup.ts",
+    "agent:ticket": "tsx --env-file=.env.local src/managed/kanbanTicket.ts",
+    "agent:lines": "tsx --env-file=.env.local src/managed/lineCounter.ts",
+    "weather:stub": "tsx --env-file=.env.local src/weatherStub.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

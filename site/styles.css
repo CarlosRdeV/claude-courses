@@ -1,0 +1,7 @@
+body { margin: 0; font-family: Lora, Georgia, serif; color: #2b1d14; background: #fbf7f2; }
+.hero { padding: 4rem 2rem; text-align: center; background: #3b2618; color: #fbf7f2; }
+.hero img { max-width: 100%; height: auto; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; padding: 2rem; }
+.grid img, .gallery img { width: 100%; height: auto; border-radius: 8px; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 2rem; }
+footer { text-align: center; padding: 2rem; font-size: .9rem; }
