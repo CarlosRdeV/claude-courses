@@ -8,7 +8,7 @@ Partir de un archivo con stubs (`getWeather` y `run`) y llegar a código funcion
 
 ## El punto de partida
 
-`src/weatherStub.ts` con dos stubs tipados:
+`src/platform-101/weatherStub.ts` con dos stubs tipados:
 
 ```ts
 export function getWeather(city: string): Weather { throw new Error("Not implemented"); }
@@ -21,12 +21,12 @@ Los **tipos** sirven de especificación: Claude Code completa el código para qu
 
 | Regla | Ejemplo usado |
 |---|---|
-| 1. Nombrar el **archivo** | `src/weatherStub.ts` |
+| 1. Nombrar el **archivo** | `src/platform-101/weatherStub.ts` |
 | 2. Nombrar el **patrón** | "tool runner del SDK de TypeScript (`betaZodTool` + `client.beta.messages.toolRunner`)" |
 | 3. Nombrar el **estado final** | "llama a run(...), ejecútalo con tsx usando .env.local y confirma que la respuesta incluye ambas ciudades" |
 
 ```
-En src/weatherStub.ts implementa getWeather con datos simulados y run usando el
+En src/platform-101/weatherStub.ts implementa getWeather con datos simulados y run usando el
 tool runner del SDK de TypeScript (betaZodTool + client.beta.messages.toolRunner).
 Al final del archivo llama a run("¿Qué clima hace en Lima y en Madrid?"), ejecútalo
 con tsx usando .env.local y confirma que la respuesta incluye ambas ciudades.
@@ -37,7 +37,7 @@ con tsx usando .env.local y confirma que la respuesta incluye ambas ciudades.
 ## Lo que pasó (ciclo de ejecutar, error y corregir)
 
 1. Primera versión con `await runner.done()` → `Warning: Detected unsettled top-level await` (la promesa nunca se resolvía).
-2. Diagnóstico: se revisaron `src/toolRunnerAgent.ts` (lección 4) y los tipos del SDK.
+2. Diagnóstico: se revisaron `src/platform-101/toolRunnerAgent.ts` (lección 4) y los tipos del SDK.
 3. Corrección: `runUntilDone()` → funcionó:
    ```
    -> get_weather(Lima)

@@ -23,7 +23,7 @@ Tu app ──events.send──► Session ──► Environment (contenedor)
    └──── events.stream ◄───┘   (agent.message, agent.tool_use, session.status_idle…)
 ```
 
-## El código (`npm run agent:lines` → `src/managed/lineCounter.ts`)
+## El código (`npm run 101:agent:lines` → `src/platform-101/managed/lineCounter.ts`)
 
 ```ts
 // 1) Agent

@@ -22,7 +22,7 @@ El contexto es **todo lo que Claude recibe en un request**. La API no guarda est
 
 **Orden interno:** `tools` → `system` → `messages`. Es el orden en que se arma el prefijo y el que usa la caché.
 
-### Cuánto pesa cada pieza (medido con `npm run context`, gratis)
+### Cuánto pesa cada pieza (medido con `npm run 101:context`, gratis)
 
 | Configuración | Tokens de entrada |
 |---|---|
@@ -74,7 +74,7 @@ Complementos: **context editing** (`clear_tool_uses_20250919`, `clear_thinking_2
 - La lectura cuesta ~0.1× (0.05× en Opus 5.5 y Sonnet 5.5); la escritura cuesta 1.25× con TTL de 5 minutos y 2× con TTL de 1 hora.
 - Cualquier cambio en el prefijo la invalida desde ese punto: editar el system, cambiar tools, cambiar thinking o effort, **compactar**.
 
-## Compactación (práctica: `npm run compaction`)
+## Compactación (práctica: `npm run 101:compaction`)
 
 ```ts
 client.beta.messages.create({

@@ -75,12 +75,12 @@ No es una persona humana: es **quién es el agente y cómo se comporta**. Es com
 
 ### Qué hace el código
 
-**`npm run agent:setup`** (una vez, gratis) → `src/managed/setup.ts`
+**`npm run 101:agent:setup`** (una vez, gratis) → `src/platform-101/managed/setup.ts`
 1. `environments.create`: contenedor `cloud` con `networking: limited` y sin hosts (sin internet).
 2. `agents.create`: Sonnet 5.5, system de "ingeniero de rendimiento web", toolset sin web, `always_allow` (es seguro porque el contenedor está aislado y no tiene red).
 3. Guarda los IDs en `.managed-agent.json`.
 
-**`npm run agent:ticket "texto"`** (cada ticket) → `src/managed/kanbanTicket.ts`
+**`npm run 101:agent:ticket "texto"`** (cada ticket) → `src/platform-101/managed/kanbanTicket.ts`
 1. `files.upload` de los archivos del sitio.
 2. `sessions.create` con agent v1, el entorno, `resources` (los archivos) y `budget`. Anthropic levanta un contenedor nuevo.
 3. Abre `events.stream` **antes** de enviar nada (stream-first).
