@@ -48,12 +48,19 @@ Lo que se repite en todas las lecciones (provienen de Platform 101; la 5 se ampl
 | Conjunto de validación (*holdout*) | Casos que no se usaron para encontrar ni corregir fallos; solo sirven para comprobar la corrección (Intro a las evaluaciones) |
 | Regresión | Respuesta correcta que pasa a ser incorrecta después de un cambio (Intro a las evaluaciones) |
 | Variación entre ejecuciones | Diferencia de resultados al repetir los mismos casos con la misma configuración (Intro a las evaluaciones) |
+| CI (integración continua) | Sistema que ejecuta pruebas automáticamente en cada cambio, por ejemplo GitHub Actions en cada PR (Intro a las evaluaciones) |
+| Smoke eval | Eval pequeña y rápida (pocos casos) que se ejecuta en cada PR; detecta regresiones, no mide precisión (Intro a las evaluaciones) |
+| Verificación obligatoria (*required check*) | Check que debe pasar para fusionar; se configura en la rama (ruleset), no en el workflow (Intro a las evaluaciones) |
+| Batch API | Envía muchas solicitudes asíncronas a mitad de precio; resultados en cualquier orden, emparejados por `custom_id` (Intro a las evaluaciones) |
+| `custom_id` | Etiqueta única de cada solicitud dentro de un batch (`^[a-zA-Z0-9_-]{1,64}$`) (Intro a las evaluaciones) |
+| `request_counts` | Cuántas solicitudes de un batch terminaron bien, con error, canceladas o expiradas (Intro a las evaluaciones) |
+| Drift | Caída lenta de la precisión porque las entradas reales cambian y dejan de parecerse a la suite (Intro a las evaluaciones) |
+| Línea base móvil | Promedio de las noches recientes con el que se compara la puntuación de cada noche (Intro a las evaluaciones) |
 | Costo de ejecución | Suma del costo de todas las llamadas de una eval, también las que fallan (Intro a las evaluaciones) |
 | Costo por tarea completada | Costo de ejecución ÷ tareas completadas; no incluye el costo de corregir los errores (Intro a las evaluaciones) |
 | Línea base (*baseline*) | Resultado de referencia con el que se compara un cambio (Intro a las evaluaciones) |
 | Regla de 3/n | Con `n` casos y cero fallos, el error real podría llegar a cerca de 3/n (95% de confianza), si los casos son independientes y representativos (Intro a las evaluaciones) |
 | Tokenizador | Divide el texto en tokens; cambia según el modelo. El de Claude 4.7 en adelante genera ~30% más tokens que el anterior (Intro a las evaluaciones) |
-| Batch API | Procesa solicitudes de forma asíncrona con 50% de descuento en tokens de entrada y salida (Intro a las evaluaciones) |
 | Skill | Carpeta con `SKILL.md` (procedimiento, reglas, contexto) y scripts opcionales; se carga por niveles |
 | `container` | Entorno de code execution donde corren las skills y el código |
 | MCP | Protocolo para conectar Claude a servicios externos; el proveedor mantiene el servidor |

@@ -7,9 +7,11 @@ Prácticas en **TypeScript** y notas de estudio en **español** de los cursos de
 | Curso | Estado | Índice de notas | Código | Prefijo npm |
 |---|---|---|---|---|
 | Claude Platform 101 | ✅ Terminado (12 lecciones + quiz) | [docs/platform-101/](docs/platform-101/README.md) | `src/platform-101/` | `101:` |
-| Introducción a las evaluaciones | 🔄 En curso (lecciones 1–3 completadas) | [docs/intro-evals/](docs/intro-evals/README.md) | `src/intro-evals/` | `evals:` |
+| Introducción a las evaluaciones | 🔄 En curso (lecciones 1–4 completadas) | [docs/intro-evals/](docs/intro-evals/README.md) | `src/intro-evals/` | `evals:` |
 
 Compartido entre todos los cursos: [glosario e ideas transversales](docs/glosario.md).
+
+Repositorio: https://github.com/CarlosRdeV/claude-courses. La rama `main` está protegida: cada cambio va por PR y debe pasar el **smoke eval** (`.github/workflows/smoke-eval.yml`), que usa el secret `ANTHROPIC_API_KEY` del repositorio y cuesta ~$0.06 por ejecución.
 
 ## Estructura
 

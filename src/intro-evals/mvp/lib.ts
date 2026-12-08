@@ -429,7 +429,8 @@ export function compare() {
       if (before.every((r) => r === "✓") && after.some((r) => r !== "✓")) broken++;
       if (before.some((r) => r !== "✓") && after.every((r) => r === "✓")) fixed++;
       const unstable = new Set(before).size > 1 || new Set(after).size > 1;
-      if (before.join("") !== after.join("") || unstable) {
+      // Runs per prompt can differ, so show cases that fail at least once, not every length mismatch.
+      if (before.some((r) => r !== "✓") || after.some((r) => r !== "✓")) {
         lines.push(`- ${id} [${c.split}/${c.category}]: ${base} ${before.join("")} → ${next} ${after.join("")}${unstable ? "  (cambia entre ejecuciones)" : ""}`);
       }
     }
