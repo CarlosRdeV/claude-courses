@@ -1,0 +1,42 @@
+[
+  {
+    "id": "t201",
+    "report": "CONSTRUCTORA ANDINA · INFORME MENSUAL\nProyecto: AND-104 (Planta de tratamiento)\nEntrega comprometida: 15/03/2027 | Entrega prevista: 22/03/2027\nRiesgos cerrados:\n- R1: Faltó acero corrugado (resuelto en enero).\nRiesgos abiertos:\n- R2 (impacto bajo): Podría faltar señalización temporal.\n- R3 (impacto alto): El permiso de vertidos podría no renovarse a tiempo y detener la planta."
+  },
+  {
+    "id": "t202",
+    "report": "CONSTRUCTORA ANDINA · INFORME MENSUAL\nProyecto: AND-117 (Nave industrial)\nEntrega comprometida: 30/04/2027 | Entrega prevista: 30/04/2027\nRiesgos cerrados:\n- R1: El proveedor de paneles podía retrasarse (entregó todo en febrero).\nRiesgos abiertos: ninguno."
+  },
+  {
+    "id": "t203",
+    "report": "CONSTRUCTORA ANDINA · INFORME MENSUAL\nProyecto: AND-122 (Estación de bombeo)\nEntrega comprometida: 10/04/2027 | Entrega prevista: 10/04/2027, amenazada por R2\nRiesgos abiertos:\n- R1 (impacto medio): El asfalto del acceso podría encarecerse.\n- R2 (impacto alto): La entrega de las bombas podría retrasarse y comprometer la fecha de entrega."
+  },
+  {
+    "id": "t204",
+    "report": "CONSTRUCTORA ANDINA · INFORME MENSUAL\nProyecto: AND-130 (Colector sur)\nEntrega comprometida: 02/05/2027 | Entrega prevista: 05/05/2027\nRiesgos abiertos:\n- R1 (impacto alto): Las lluvias podrían inundar la excavación.\n- R2 (impacto bajo): Podría faltar un topógrafo una semana."
+  },
+  {
+    "id": "t205",
+    "report": "CONSTRUCTORA ANDINA · RESUMEN DE PORTAFOLIO\n- AND-140: entrega comprometida 01/02/2027, prevista 09/02/2027. Riesgo abierto principal: el proveedor de vidrio podría cerrar.\n- AND-141: entrega comprometida 20/01/2027, prevista 02/02/2027. Riesgo abierto principal: el túnel de servicio podría colapsar si no se refuerza.\n- AND-142: entrega comprometida 05/02/2027, prevista 05/02/2027. Riesgo abierto principal: podría subir el seguro."
+  },
+  {
+    "id": "t206",
+    "report": "CONSTRUCTORA ANDINA · RESUMEN DE PORTAFOLIO\n- AND-151: entrega comprometida 10/03/2027, prevista 15/03/2027. Riesgo abierto principal: podría faltar un operador de grúa.\n- AND-150: entrega comprometida 25/02/2027, prevista 03/03/2027. Riesgo abierto principal: los paneles importados podrían quedar retenidos en la aduana."
+  },
+  {
+    "id": "t207",
+    "report": "CONSTRUCTORA ANDINA · RESUMEN DE PORTAFOLIO\n- AND-160: entrega comprometida 30/04/2027, prevista 28/04/2027 (adelantado). Riesgo abierto principal: podría faltar pintura epoxi.\n- AND-161: entrega comprometida 12/04/2027, prevista 14/04/2027. Riesgo abierto principal: las vigas prefabricadas podrían llegar con defectos."
+  },
+  {
+    "id": "t208",
+    "report": "Polideportivo Sur, MER-2701\nHay 3 días de retraso. Se terminaron las excavaciones.\nLo que más preocupa es que el suelo arcilloso podría obligar a cambiar la cimentación."
+  },
+  {
+    "id": "t209",
+    "report": "Parque Lineal, MER-2712\n0 días de retraso y ninguna amenaza a la fecha de entrega.\nLa poda de árboles, que había generado quejas, terminó en noviembre y el tema está cerrado.\nPróximo paso: instalar bancos."
+  },
+  {
+    "id": "t210",
+    "report": "Ciclovía Centro, MER-2725\n0 días de retraso, pero la fecha de entrega está amenazada: el ayuntamiento podría no aprobar a tiempo el cambio de trazado, que es lo que más preocupa."
+  }
+]

@@ -1,0 +1,63 @@
+# Smoke eval on every pull request. Make the "smoke-eval" check required in the branch
+# protection rule (or ruleset) of the main branch, or a red check is only a warning.
+name: Smoke eval
+
+on:
+  # Not pull_request_target: PR code must never run with this repository's secrets and write token.
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write # To comment the results on the PR.
+
+concurrency:
+  group: smoke-eval-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  smoke-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # 1. Run the eval and save its results as JSON (and the comment as Markdown).
+      # 2. Grade them against the threshold: exit code 1 when below it.
+      - name: Run smoke eval
+        id: eval
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: >
+          npx tsx src/intro-evals/prod/smoke.ts --run
+          --out smoke-results.json --summary smoke-summary.md
+
+      # 3. Comment the results on the PR, updating the previous comment if there is one.
+      - name: Comment on PR
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const marker = "<!-- smoke-eval -->";
+            const body = fs.existsSync("smoke-summary.md")
+              ? fs.readFileSync("smoke-summary.md", "utf8")
+              : `${marker}\n### ⚠️ El smoke eval no se pudo ejecutar\nRevisa el log del job (¿falta el secret ANTHROPIC_API_KEY o falló la API?).\n`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const previous = comments.find((c) => c.body?.includes(marker));
+            if (previous) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+      # 4. Fail the check when the score is below the threshold or the eval could not run.
+      - name: Fail if below threshold
+        if: steps.eval.outcome != 'success'
+        run: |
+          echo "Smoke eval por debajo del umbral o no ejecutado."
+          exit 1

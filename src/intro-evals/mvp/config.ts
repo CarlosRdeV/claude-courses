@@ -5,6 +5,8 @@ import { z } from "zod";
 // Add a new version instead of editing one: saved results are tied to their exact request.
 export const PROMPT_VERSIONS = ["v1", "v2"] as const;
 export type PromptVersion = (typeof PROMPT_VERSIONS)[number];
+// The prompt the app ships. CI (smoke eval) and production traffic use it.
+export const PRODUCTION_PROMPT: PromptVersion = "v2";
 export const JUDGE_VERSION = "j1";
 
 export const MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"];
@@ -119,17 +121,26 @@ No valores el estilo ni la longitud. En explanation, explica en una o dos oracio
 
 // Same object shape as lesson 2, so v1 requests (and their saved hashes) stay identical.
 export function extractionRequest(model: string, caseId: string, version: PromptVersion) {
+  return extractionRequestFor(model, REPORTS.get(caseId)!, version);
+}
+
+// Any report text, e.g. live traffic that is not in the suite.
+export function extractionRequestFor(model: string, report: string, version: PromptVersion) {
   const prompt = PROMPTS[version];
   return {
     model,
     system: prompt.system,
-    messages: [{ role: "user" as const, content: `<informe>\n${REPORTS.get(caseId)}\n</informe>` }],
+    messages: [{ role: "user" as const, content: `<informe>\n${report}\n</informe>` }],
     output_config: { format: zodOutputFormat(prompt.schema) },
   };
 }
 
 // The expected answer is deliberately absent: the judge decides from the report.
 export function judgeRequest(caseId: string, answer: string | null) {
+  return judgeRequestFor(REPORTS.get(caseId)!, answer);
+}
+
+export function judgeRequestFor(report: string, answer: string | null) {
   // Escape "<" so an answer cannot close its own tag.
   const safeAnswer = JSON.stringify(answer).replaceAll("<", "\\u003c");
   return {
@@ -137,7 +148,7 @@ export function judgeRequest(caseId: string, answer: string | null) {
     system: JUDGE_SYSTEM,
     messages: [{
       role: "user" as const,
-      content: `<informe>\n${REPORTS.get(caseId)}\n</informe>\n\n<respuesta>\n${safeAnswer}\n</respuesta>\n\n<rubrica>\n${RUBRIC}\n</rubrica>`,
+      content: `<informe>\n${report}\n</informe>\n\n<respuesta>\n${safeAnswer}\n</respuesta>\n\n<rubrica>\n${RUBRIC}\n</rubrica>`,
     }],
     output_config: { effort: "medium" as const, format: zodOutputFormat(VerdictSchema) },
   };

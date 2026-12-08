@@ -1,0 +1,130 @@
+[
+  {
+    "id": "t101",
+    "night": "night-01",
+    "format": "habitual",
+    "project_id": "MER-2610",
+    "schedule_status": "delayed",
+    "top_risk": "La grúa torre podría no pasar la revisión anual y detener el montaje."
+  },
+  {
+    "id": "t102",
+    "night": "night-01",
+    "format": "habitual",
+    "project_id": "MER-2623",
+    "schedule_status": "on_track",
+    "top_risk": null
+  },
+  {
+    "id": "t103",
+    "night": "night-01",
+    "format": "habitual",
+    "project_id": "MER-2631",
+    "schedule_status": "at_risk",
+    "top_risk": "El contratista de climatización podría quedarse sin personal en enero."
+  },
+  {
+    "id": "t104",
+    "night": "night-01",
+    "format": "habitual",
+    "project_id": "MER-2648",
+    "schedule_status": "delayed",
+    "top_risk": "El transformador podría volver a llegar dañado."
+  },
+  {
+    "id": "t105",
+    "night": "night-01",
+    "format": "habitual",
+    "project_id": "MER-2653",
+    "schedule_status": "delayed",
+    "top_risk": "El permiso de ocupación de la vía podría vencer antes de terminar la obra."
+  },
+  {
+    "id": "t106",
+    "night": "night-01",
+    "format": "habitual",
+    "project_id": "MER-2667",
+    "schedule_status": "on_track",
+    "top_risk": "El mobiliario importado podría encarecerse por el tipo de cambio."
+  },
+  {
+    "id": "t201",
+    "night": "night-02",
+    "format": "nuevo cliente",
+    "project_id": "AND-104",
+    "schedule_status": "delayed",
+    "top_risk": "El permiso de vertidos podría no renovarse a tiempo y detener la planta."
+  },
+  {
+    "id": "t202",
+    "night": "night-02",
+    "format": "nuevo cliente",
+    "project_id": "AND-117",
+    "schedule_status": "on_track",
+    "top_risk": null
+  },
+  {
+    "id": "t203",
+    "night": "night-02",
+    "format": "nuevo cliente",
+    "project_id": "AND-122",
+    "schedule_status": "at_risk",
+    "top_risk": "La entrega de las bombas podría retrasarse y comprometer la fecha de entrega."
+  },
+  {
+    "id": "t204",
+    "night": "night-02",
+    "format": "nuevo cliente",
+    "project_id": "AND-130",
+    "schedule_status": "delayed",
+    "top_risk": "Las lluvias podrían inundar la excavación."
+  },
+  {
+    "id": "t205",
+    "night": "night-02",
+    "format": "nuevo cliente",
+    "project_id": "AND-141",
+    "schedule_status": "delayed",
+    "top_risk": "El túnel de servicio podría colapsar si no se refuerza."
+  },
+  {
+    "id": "t206",
+    "night": "night-02",
+    "format": "nuevo cliente",
+    "project_id": "AND-150",
+    "schedule_status": "delayed",
+    "top_risk": "Los paneles importados podrían quedar retenidos en la aduana."
+  },
+  {
+    "id": "t207",
+    "night": "night-02",
+    "format": "nuevo cliente",
+    "project_id": "AND-161",
+    "schedule_status": "delayed",
+    "top_risk": "Las vigas prefabricadas podrían llegar con defectos."
+  },
+  {
+    "id": "t208",
+    "night": "night-02",
+    "format": "habitual",
+    "project_id": "MER-2701",
+    "schedule_status": "delayed",
+    "top_risk": "El suelo arcilloso podría obligar a cambiar la cimentación."
+  },
+  {
+    "id": "t209",
+    "night": "night-02",
+    "format": "habitual",
+    "project_id": "MER-2712",
+    "schedule_status": "on_track",
+    "top_risk": null
+  },
+  {
+    "id": "t210",
+    "night": "night-02",
+    "format": "habitual",
+    "project_id": "MER-2725",
+    "schedule_status": "at_risk",
+    "top_risk": "El ayuntamiento podría no aprobar a tiempo el cambio de trazado."
+  }
+]

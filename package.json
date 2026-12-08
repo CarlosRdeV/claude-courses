@@ -30,6 +30,8 @@
     "101:weather:stub": "tsx --env-file=.env.local src/platform-101/weatherStub.ts",
     "evals:choose": "tsx --env-file=.env.local src/intro-evals/chooseModel.ts",
     "evals:mvp": "tsx --env-file=.env.local src/intro-evals/mvp/run.ts",
+    "evals:smoke": "tsx --env-file=.env.local src/intro-evals/prod/smoke.ts",
+    "evals:drift": "tsx --env-file=.env.local src/intro-evals/prod/drift.ts",
     "typecheck": "tsc --noEmit"
   }
 }
