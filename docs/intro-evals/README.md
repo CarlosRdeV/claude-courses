@@ -13,8 +13,9 @@ Notas de estudio del curso, una por lección. Cada archivo resume conceptos, dec
 | 1 | Cuándo usar qué modelo | ✅ Completada | [01-cuando-usar-que-modelo.md](01-cuando-usar-que-modelo.md) | `src/intro-evals/cases.ts`, `src/intro-evals/grader.ts`, `src/intro-evals/chooseModel.ts` |
 | 2 | Crea una evaluación mínima viable | ✅ Completada | [02-evaluacion-minima-viable.md](02-evaluacion-minima-viable.md) | `src/intro-evals/mvp/` |
 | 3 | Itera el prompt antes de actualizar el modelo | ✅ Completada | [03-iterar-el-prompt.md](03-iterar-el-prompt.md) | `src/intro-evals/mvp/` (prompt `v2`, informes `h01`–`h06`, `courseParser.ts`) |
+| 4 | Evals en producción: CI, Batch y drift | ✅ Completada | [04-evals-en-produccion.md](04-evals-en-produccion.md) | `src/intro-evals/prod/`, `src/intro-evals/mvp/batch.ts`, `.github/workflows/smoke-eval.yml` |
 
-**Dónde me quedé:** lección 3 terminada; falta recibir la lección 4. Con el prompt `v2` (cuándo devolver `null` + cita antes de responder), los tres modelos completaron **20/20 en dos ejecuciones**, sin empeorar ningún caso, y 6/6 en los informes de validación `h01`–`h06`. Se eligió **Haiku 5.5 + `v2`** ($0.000228 por tarea completada, unas 12 veces menos que Sonnet). Con `v1` había completado 17–18/20. `v2` aumentó un 70% el costo de Haiku por tarea completada, porque razona más. Pendiente: comprobar cuál de los dos cambios produjo la mejora y revisar a mano los veredictos del juez con `v2`. Gasto acumulado del curso: **$2.43** (L1 $0.31, L2 $0.71, L3 $1.41). Los resultados están en `out/intro-evals/mvp/v1/` y `v2/`, que git ignora; ahí también están las notas humanas de la lección 2.
+**Dónde me quedé:** lección 4 terminada; falta recibir la lección 5 o confirmar que el curso terminó. El repositorio está en GitHub (https://github.com/CarlosRdeV/claude-courses, público) con el smoke eval en CI y `main` protegida por el ruleset `proteger-main`: **todo cambio va por PR** (~$0.06 por check, con la clave de CI). El umbral del smoke eval se exige también por tipo de informe, porque con solo el total un PR malo pasó con 9/10. `v2` lleva 3 de 3 ejecuciones con 20/20 en los tres modelos; la #3 fue por Batch y costó la mitad. El drift simulado (2 noches) no mostró caídas; la alerta necesita al menos 5 noches. Gasto acumulado del curso: **~$2.96** (L1 $0.31, L2 $0.71, L3 $1.41, L4 ~$0.53). Los resultados están en `out/intro-evals/`, que git ignora.
 
 ## Comandos del curso
 
@@ -41,6 +42,14 @@ Prefijo npm: `evals:`. Código en `src/intro-evals/`.
 | `npm run evals:mvp -- report --prompt=v2` | Resultados de todas las ejecuciones completas (lección 3) | gratis |
 | `npm run evals:mvp -- compare` | Casos arreglados, empeorados e inestables, de `v1` a `v2` (lección 3) | gratis |
 | `--budget=0.30` | Opción: baja el tope de un comando de pago (lección 3) | — |
+| `npm run evals:smoke -- --run` | Smoke eval local, el mismo que corre en CI (lección 4) | ~$0.06 |
+| `npm run evals:mvp -- batch --prompt=v2 --rep=3` | Solo calcula el costo máximo del batch (lección 4) | gratis |
+| `npm run evals:mvp -- batch --prompt=v2 --rep=3 --budget=0.30 --run` | Envía la suite completa por Batch (lección 4) | ~$0.12 |
+| `npm run evals:mvp -- batch --kind=judge --prompt=v2 --rep=3 --run` | Envía al juez por Batch y reutiliza veredictos (lección 4) | ~$0.05–$0.15 |
+| `npm run evals:mvp -- collect` | Revisa y recoge los batches terminados (lección 4) | gratis |
+| `npm run evals:drift -- serve --night=night-02 --run` | Simula el tráfico de una noche (lección 4) | < $0.01 |
+| `npm run evals:drift -- nightly --night=night-02 --run` | Califica la muestra nocturna y compara con la línea base (lección 4) | ~$0.05–$0.08 |
+| `npm run evals:drift -- labels` / `alert-demo` | Compara con lo esperado / muestra la regla de alerta (lección 4) | gratis |
 | `npm run typecheck` | Revisión de tipos TypeScript | gratis |
 
 ## Ideas transversales y glosario

@@ -72,14 +72,32 @@ export async function runSmoke(prompt: PromptVersion) {
   };
 }
 
-export function summary(r: Awaited<ReturnType<typeof runSmoke>>) {
+type SmokeResult = Awaited<ReturnType<typeof runSmoke>>;
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+// The headline names what failed, so a 90% total next to a ❌ is never a puzzle.
+function headline(r: SmokeResult) {
+  const threshold = pct(r.threshold);
+  if (r.ok) return `✅ Smoke eval aprobado: ${r.passed}/${r.total} (${pct(r.score)})`;
+  const reasons = [
+    ...(r.score < r.threshold ? [`el total ${r.passed}/${r.total} (${pct(r.score)})`] : []),
+    ...r.byCategory.filter((c) => !c.ok).map((c) => `${c.category} ${c.passed}/${c.total} (${pct(c.passed / c.total)})`),
+  ];
+  return `❌ Smoke eval no aprobado: ${reasons.join(" y ")} por debajo del ${threshold}`;
+}
+
+export function summary(r: SmokeResult) {
+  const mark = (ok: boolean) => (ok ? "✅" : "❌");
   const lines = [
     MARKER,
-    `### ${r.ok ? "✅" : "❌"} Smoke eval: ${r.passed}/${r.total} (${(r.score * 100).toFixed(0)}%), umbral ${(r.threshold * 100).toFixed(0)}%`,
-    `Prompt \`${r.prompt}\` · ${r.model} · ${r.seconds.toFixed(0)} s · $${r.costUSD.toFixed(4)}`,
+    `### ${headline(r)}`,
+    `Regla: el total **y cada tipo de informe** deben llegar al ${pct(r.threshold)}.`,
     "",
-    `Por tipo (cada uno debe llegar al umbral): ${r.byCategory
-      .map((c) => `${c.ok ? "✅" : "❌"} ${c.category} ${c.passed}/${c.total}`).join(" · ")}`,
+    `Total: ${mark(r.score >= r.threshold)} ${r.passed}/${r.total} (${pct(r.score)}) · Por tipo: ${r.byCategory
+      .map((c) => `${mark(c.ok)} ${c.category} ${c.passed}/${c.total}`).join(" · ")}`,
+    "",
+    `Prompt \`${r.prompt}\` · ${r.model} · ${r.seconds.toFixed(0)} s · $${r.costUSD.toFixed(4)}`,
     "",
     "| Caso | Tipo | ID | Estado | Riesgo | Resultado |",
     "|---|---|---|---|---|---|",

@@ -32,3 +32,4 @@ Espacio de estudio de los cursos de Anthropic (Claude API, agentes, evals…). V
 - **Nunca** imprimir ni leer en voz alta el contenido de `.env.local`.
 - No cambiar el `systemPrompt` por defecto de `src/platform-101/CodeReviewer.ts` (lo personalizó el usuario).
 - Git: hacer commit solo cuando el usuario lo pida. No incluir `.env*`, `out/` ni los `.json` de IDs.
+- `main` está protegida en GitHub: trabajar en una rama, subirla y que el usuario abra el PR. Cada PR ejecuta el smoke eval (~$0.06 con la clave de CI). Un cambio a los archivos de la eval va en su propio PR.
