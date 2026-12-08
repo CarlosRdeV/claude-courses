@@ -59,9 +59,15 @@ export async function runSmoke(prompt: PromptVersion) {
   const cases = await pool(SMOKE_CASES, CONCURRENCY, (id) => gradeCase(prompt, id));
   const passed = cases.filter((c) => c.pass).length;
   const score = passed / cases.length;
+  // The overall score can hide a regression in one report type, so each type must clear the threshold too.
+  const byCategory = [...new Set(cases.map((c) => c.category))].map((category) => {
+    const own = cases.filter((c) => c.category === category);
+    const ok = own.filter((c) => c.pass).length;
+    return { category, passed: ok, total: own.length, ok: ok / own.length >= SMOKE_THRESHOLD };
+  });
   return {
-    prompt, model: SMOKE_MODEL, threshold: SMOKE_THRESHOLD, passed, total: cases.length, score,
-    ok: score >= SMOKE_THRESHOLD, costUSD: cases.reduce((s, c) => s + c.cost, 0),
+    prompt, model: SMOKE_MODEL, threshold: SMOKE_THRESHOLD, passed, total: cases.length, score, byCategory,
+    ok: score >= SMOKE_THRESHOLD && byCategory.every((c) => c.ok), costUSD: cases.reduce((s, c) => s + c.cost, 0),
     seconds: (performance.now() - start) / 1000, cases,
   };
 }
@@ -71,6 +77,9 @@ export function summary(r: Awaited<ReturnType<typeof runSmoke>>) {
     MARKER,
     `### ${r.ok ? "✅" : "❌"} Smoke eval: ${r.passed}/${r.total} (${(r.score * 100).toFixed(0)}%), umbral ${(r.threshold * 100).toFixed(0)}%`,
     `Prompt \`${r.prompt}\` · ${r.model} · ${r.seconds.toFixed(0)} s · $${r.costUSD.toFixed(4)}`,
+    "",
+    `Por tipo (cada uno debe llegar al umbral): ${r.byCategory
+      .map((c) => `${c.ok ? "✅" : "❌"} ${c.category} ${c.passed}/${c.total}`).join(" · ")}`,
     "",
     "| Caso | Tipo | ID | Estado | Riesgo | Resultado |",
     "|---|---|---|---|---|---|",
