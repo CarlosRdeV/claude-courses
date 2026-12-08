@@ -6,7 +6,7 @@ import { z } from "zod";
 export const PROMPT_VERSIONS = ["v1", "v2"] as const;
 export type PromptVersion = (typeof PROMPT_VERSIONS)[number];
 // The prompt the app ships. CI (smoke eval) and production traffic use it.
-export const PRODUCTION_PROMPT: PromptVersion = "v2";
+export const PRODUCTION_PROMPT: PromptVersion = "v1";
 export const JUDGE_VERSION = "j1";
 
 export const MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"];
