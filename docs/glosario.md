@@ -6,13 +6,13 @@ Compartido por todos los cursos. Cada curso nuevo **amplía** este archivo en lu
 
 ## Ideas transversales
 
-Lo que se repite en todas las lecciones (todas provienen de Platform 101).
+Lo que se repite en todas las lecciones (provienen de Platform 101; la 5 se amplió en Introducción a las evaluaciones).
 
 1. **La API no tiene memoria.** Cada llamada reenvía el historial completo; los tokens de entrada crecen en cada vuelta.
 2. **El pensamiento cuesta y ocupa `max_tokens`.** Los modelos actuales piensan por defecto: usa `max_tokens` alto (≈16 000).
 3. **Siempre revisa `stop_reason`.** `end_turn` = terminó; `tool_use` = te toca ejecutar; `max_tokens` = cortado; `refusal` = rechazó; `pause_turn` = reenvía para continuar.
 4. **Claude nunca ejecuta tus herramientas.** Solo pide; tu código (o el servidor de Anthropic, en las herramientas de servidor) ejecuta.
-5. **El modelo más barato que cumpla es el correcto.** Mide con ejemplos reales antes de pagar por uno más grande.
+5. **El modelo más barato que cumpla es el correcto.** Mide con ejemplos reales antes de pagar por uno más grande. Primero filtra por precisión y después compara el costo por tarea completada.
 6. **El historial es append-only.** Agrega, no edites el pasado: mantiene la caché y evita el 400 por pensamiento sellado.
 7. **Escala el agente solo cuando haga falta.** Una llamada → bucle propio → Tool Runner → Managed Agents → multiagente. Cada nivel cuesta más y delega más.
 
@@ -30,6 +30,30 @@ Lo que se repite en todas las lecciones (todas provienen de Platform 101).
 | Tool Runner | Helper de la SDK que ejecuta el bucle de agente por ti |
 | `effort` | Cuánto esfuerzo/pensamiento invierte el modelo (`low` → `max`) |
 | Eval | Conjunto de ejemplos con respuesta esperada para medir calidad |
+| Umbral (o piso) de precisión | Proporción mínima de casos que un modelo debe acertar; se fija según el costo de un error, antes de mirar precios (Intro a las evaluaciones) |
+| Tarea completada | Caso que cumple todos los criterios (en la práctica de la lección 1, los tres campos correctos) (Intro a las evaluaciones) |
+| Calificador (*grader*) | Código, modelo juez o persona que decide si una respuesta es correcta (Intro a las evaluaciones) |
+| Caso | Una entrada con su respuesta esperada (Intro a las evaluaciones) |
+| Conjunto etiquetado (*golden set*) | Casos con respuestas esperadas escritas por personas antes de ejecutar los modelos (Intro a las evaluaciones) |
+| Juez LLM | Modelo que califica la respuesta de otro; sirve cuando hay varias formas correctas de decir lo mismo (Intro a las evaluaciones) |
+| Rúbrica (*rubric*) | Reglas escritas y concretas sobre qué cuenta como correcto o incorrecto (Intro a las evaluaciones) |
+| Veredicto | Decisión del juez: `correct`, `incorrect` o `unknown` (Intro a las evaluaciones) |
+| `unknown` (veredicto) | Le permite al juez no adivinar; el caso queda pendiente de revisión humana (Intro a las evaluaciones) |
+| Estratificar | Dar a cada tipo de caso una proporción parecida a la que tiene en producción (Intro a las evaluaciones) |
+| Control (de un juez) | Respuesta con veredicto conocido, buena o mala, que sirve para comprobar el juez (Intro a las evaluaciones) |
+| Calificación a ciegas | Calificar sin ver los veredictos del juez ni sus totales (Intro a las evaluaciones) |
+| Respuesta no respaldada (alucinación) | Afirmación que el documento no respalda (Intro a las evaluaciones) |
+| Citar antes de responder | Pedir primero la oración que respalda la respuesta y responder a partir de ella (Intro a las evaluaciones) |
+| Pasada de verificación | Segunda solicitud que revisa la respuesta de la primera (Intro a las evaluaciones) |
+| Conjunto de validación (*holdout*) | Casos que no se usaron para encontrar ni corregir fallos; solo sirven para comprobar la corrección (Intro a las evaluaciones) |
+| Regresión | Respuesta correcta que pasa a ser incorrecta después de un cambio (Intro a las evaluaciones) |
+| Variación entre ejecuciones | Diferencia de resultados al repetir los mismos casos con la misma configuración (Intro a las evaluaciones) |
+| Costo de ejecución | Suma del costo de todas las llamadas de una eval, también las que fallan (Intro a las evaluaciones) |
+| Costo por tarea completada | Costo de ejecución ÷ tareas completadas; no incluye el costo de corregir los errores (Intro a las evaluaciones) |
+| Línea base (*baseline*) | Resultado de referencia con el que se compara un cambio (Intro a las evaluaciones) |
+| Regla de 3/n | Con `n` casos y cero fallos, el error real podría llegar a cerca de 3/n (95% de confianza), si los casos son independientes y representativos (Intro a las evaluaciones) |
+| Tokenizador | Divide el texto en tokens; cambia según el modelo. El de Claude 4.7 en adelante genera ~30% más tokens que el anterior (Intro a las evaluaciones) |
+| Batch API | Procesa solicitudes de forma asíncrona con 50% de descuento en tokens de entrada y salida (Intro a las evaluaciones) |
 | Skill | Carpeta con `SKILL.md` (procedimiento, reglas, contexto) y scripts opcionales; se carga por niveles |
 | `container` | Entorno de code execution donde corren las skills y el código |
 | MCP | Protocolo para conectar Claude a servicios externos; el proveedor mantiene el servidor |

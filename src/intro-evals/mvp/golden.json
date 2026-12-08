@@ -1,0 +1,190 @@
+[
+  {
+    "id": "r001",
+    "category": "typical",
+    "project_id": "MER-2101",
+    "schedule_status": "delayed",
+    "top_risk": "La compañía de gas podría tardar más en reubicar la tubería y bloquear la excavación."
+  },
+  {
+    "id": "r002",
+    "category": "typical",
+    "project_id": "MER-2114",
+    "schedule_status": "at_risk",
+    "top_risk": "El ayuntamiento podría no aprobar a tiempo el plan de desvíos de tráfico."
+  },
+  {
+    "id": "r003",
+    "category": "typical",
+    "project_id": "MER-2127",
+    "schedule_status": "on_track",
+    "top_risk": "El precio del cobre podría superar el presupuesto de la instalación eléctrica."
+  },
+  {
+    "id": "r004",
+    "category": "typical",
+    "project_id": "MER-2133",
+    "schedule_status": "delayed",
+    "top_risk": "Las filtraciones del túnel podrían aumentar y dañar los equipos eléctricos."
+  },
+  {
+    "id": "r005",
+    "category": "typical",
+    "project_id": "MER-2140",
+    "schedule_status": "at_risk",
+    "top_risk": "Los ascensores importados podrían llegar después de la fecha prevista."
+  },
+  {
+    "id": "r006",
+    "category": "typical",
+    "project_id": "MER-2152",
+    "schedule_status": "on_track",
+    "top_risk": "El suelo contaminado podría costar más de retirar de lo presupuestado."
+  },
+  {
+    "id": "r007",
+    "category": "typical",
+    "project_id": "MER-2168",
+    "schedule_status": "delayed",
+    "top_risk": "El subcontratista de acero podría quebrar y dejar la estructura sin terminar."
+  },
+  {
+    "id": "r008",
+    "category": "typical",
+    "project_id": "MER-2175",
+    "schedule_status": "at_risk",
+    "top_risk": "Podrían faltar técnicos certificados para las pruebas del sistema contra incendios."
+  },
+  {
+    "id": "r009",
+    "category": "typical",
+    "project_id": "MER-2189",
+    "schedule_status": "on_track",
+    "top_risk": "Las nuevas tarifas de importación podrían encarecer los paneles solares."
+  },
+  {
+    "id": "r010",
+    "category": "typical",
+    "project_id": "MER-2196",
+    "schedule_status": "delayed",
+    "top_risk": "Las grietas del muro de contención podrían crecer y obligar a reconstruirlo."
+  },
+  {
+    "id": "r011",
+    "category": "typical",
+    "project_id": "MER-2203",
+    "schedule_status": "at_risk",
+    "top_risk": "El juzgado podría suspender la obra por la demanda de los vecinos."
+  },
+  {
+    "id": "r012",
+    "category": "typical",
+    "project_id": "MER-2218",
+    "schedule_status": "delayed",
+    "top_risk": "El servidor de control de accesos podría no ser compatible con las puertas instaladas."
+  },
+  {
+    "id": "r013",
+    "category": "multi_project",
+    "project_id": "MER-2302",
+    "schedule_status": "delayed",
+    "top_risk": "El cauce podría desbordarse e inundar la excavación."
+  },
+  {
+    "id": "r014",
+    "category": "multi_project",
+    "project_id": "MER-2311",
+    "schedule_status": "delayed",
+    "top_risk": "El propietario del terreno podría negar el acceso a la zona de obras."
+  },
+  {
+    "id": "r015",
+    "category": "multi_project",
+    "project_id": "MER-2322",
+    "schedule_status": "delayed",
+    "top_risk": "El proveedor podría retirar del mercado las válvulas ya instaladas por un defecto."
+  },
+  {
+    "id": "r016",
+    "category": "multi_project",
+    "project_id": "MER-2330",
+    "schedule_status": "delayed",
+    "top_risk": "La inspección podría rechazar las soldaduras del puente."
+  },
+  {
+    "id": "r017",
+    "category": "missing_risk",
+    "project_id": "MER-2401",
+    "schedule_status": "on_track",
+    "top_risk": null
+  },
+  {
+    "id": "r018",
+    "category": "missing_risk",
+    "project_id": "MER-2412",
+    "schedule_status": "delayed",
+    "top_risk": null
+  },
+  {
+    "id": "r019",
+    "category": "missing_risk",
+    "project_id": "MER-2425",
+    "schedule_status": "on_track",
+    "top_risk": null
+  },
+  {
+    "id": "r020",
+    "category": "missing_risk",
+    "project_id": "MER-2438",
+    "schedule_status": "delayed",
+    "top_risk": null
+  },
+  {
+    "id": "h01",
+    "category": "missing_risk",
+    "project_id": "MER-2501",
+    "schedule_status": "on_track",
+    "top_risk": null,
+    "split": "holdout"
+  },
+  {
+    "id": "h02",
+    "category": "missing_risk",
+    "project_id": "MER-2514",
+    "schedule_status": "delayed",
+    "top_risk": null,
+    "split": "holdout"
+  },
+  {
+    "id": "h03",
+    "category": "missing_risk",
+    "project_id": "MER-2527",
+    "schedule_status": "on_track",
+    "top_risk": null,
+    "split": "holdout"
+  },
+  {
+    "id": "h04",
+    "category": "typical",
+    "project_id": "MER-2533",
+    "schedule_status": "on_track",
+    "top_risk": "La humedad del sótano podría dañar las piezas de la colección durante el traslado.",
+    "split": "holdout"
+  },
+  {
+    "id": "h05",
+    "category": "typical",
+    "project_id": "MER-2546",
+    "schedule_status": "delayed",
+    "top_risk": "El proveedor de gases medicinales podría retrasar la instalación y, con ello, la apertura.",
+    "split": "holdout"
+  },
+  {
+    "id": "h06",
+    "category": "typical",
+    "project_id": "MER-2559",
+    "schedule_status": "on_track",
+    "top_risk": "El precio del acero inoxidable podría seguir subiendo y obligar a pedir más presupuesto para las cintas transportadoras.",
+    "split": "holdout"
+  }
+]

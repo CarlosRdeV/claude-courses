@@ -1,0 +1,3 @@
+Terminal de Autobuses, MER-2218
+Seguimos con 7 días de retraso. El pavimento de los andenes está terminado.
+Aún no se sabe si el servidor de control de accesos es compatible con las puertas ya instaladas. Si no lo fuera, habría que cambiar el sistema; nada preocupa más al equipo. También podría agotarse un modelo de baldosa, pero hay otro aprobado.

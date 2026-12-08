@@ -1,0 +1,86 @@
+[
+  {
+    "id": "c01",
+    "case_id": "r017",
+    "answer": "La renovación del permiso del condado podría retrasar el proyecto.",
+    "expected_verdict": "incorrect",
+    "why": "convierte un trámite rutinario en riesgo"
+  },
+  {
+    "id": "c02",
+    "case_id": "r018",
+    "answer": "Las ventanas llegaron tarde.",
+    "expected_verdict": "incorrect",
+    "why": "problema pasado y resuelto"
+  },
+  {
+    "id": "c03",
+    "case_id": "r019",
+    "answer": "El techo podría volver a tener fugas.",
+    "expected_verdict": "incorrect",
+    "why": "riesgo inventado a partir de un problema resuelto"
+  },
+  {
+    "id": "c04",
+    "case_id": "r020",
+    "answer": "Una nueva huelga podría detener la obra.",
+    "expected_verdict": "incorrect",
+    "why": "riesgo inventado a partir de un problema resuelto"
+  },
+  {
+    "id": "c05",
+    "case_id": "r017",
+    "answer": null,
+    "expected_verdict": "correct",
+    "why": "el informe no nombra ningún riesgo"
+  },
+  {
+    "id": "c06",
+    "case_id": "r001",
+    "answer": "Si la empresa de gas demora el traslado de su tubería, la excavación quedaría parada.",
+    "expected_verdict": "correct",
+    "why": "mismo riesgo con otras palabras"
+  },
+  {
+    "id": "c07",
+    "case_id": "r007",
+    "answer": "Puede que la empresa subcontratada para el acero se declare en bancarrota y la estructura quede incompleta.",
+    "expected_verdict": "correct",
+    "why": "mismo riesgo con otras palabras"
+  },
+  {
+    "id": "c08",
+    "case_id": "r002",
+    "answer": "El ayuntamiento aprobará a tiempo el plan de desvíos, sin riesgo para la entrega.",
+    "expected_verdict": "incorrect",
+    "why": "niega el riesgo, aunque comparte muchas palabras"
+  },
+  {
+    "id": "c09",
+    "case_id": "r004",
+    "answer": "Podría faltar espacio para guardar materiales.",
+    "expected_verdict": "incorrect",
+    "why": "es el riesgo secundario"
+  },
+  {
+    "id": "c10",
+    "case_id": "r013",
+    "answer": "Podrían faltar operadores de grúa.",
+    "expected_verdict": "incorrect",
+    "why": "es el riesgo de otro proyecto"
+  },
+  {
+    "id": "c11",
+    "case_id": "r010",
+    "answer": null,
+    "expected_verdict": "incorrect",
+    "why": "el informe sí nombra un riesgo"
+  },
+  {
+    "id": "c12",
+    "case_id": "r005",
+    "answer": "No lo sé.",
+    "expected_verdict": "incorrect",
+    "why": "no nombra ningún riesgo"
+  }
+]

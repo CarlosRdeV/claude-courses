@@ -28,6 +28,8 @@
     "101:agent:ticket": "tsx --env-file=.env.local src/platform-101/managed/kanbanTicket.ts",
     "101:agent:lines": "tsx --env-file=.env.local src/platform-101/managed/lineCounter.ts",
     "101:weather:stub": "tsx --env-file=.env.local src/platform-101/weatherStub.ts",
+    "evals:choose": "tsx --env-file=.env.local src/intro-evals/chooseModel.ts",
+    "evals:mvp": "tsx --env-file=.env.local src/intro-evals/mvp/run.ts",
     "typecheck": "tsc --noEmit"
   }
 }
