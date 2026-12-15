@@ -139,7 +139,7 @@ Lo local costó **$0.345** de los $0.80 aprobados. Las pruebas previas se hicier
 - **El smoke eval no mide la precisión del modelo.** Sus casos se eligieron para detectar regresiones conocidas; la precisión la mide la suite completa.
 - **Un PR puede bajar su propio umbral:** los archivos de la eval necesitan revisión.
 - **El check obligatorio solo aparece en el ruleset después de ejecutarse una vez.**
-- **Con `main` protegida, todo cambio va por PR, incluidos los commits de Claude.** Cada PR cuesta ~$0.06 de la clave de CI.
+- **Con `main` protegida, todo cambio va por PR, incluidos los commits de Claude.** Cada PR cuesta ~$0.06 de la clave de CI. Después del curso, el workflow omite la eval cuando el PR solo cambia documentación: el job arranca igual y avisa al check, porque un check obligatorio que nunca informa deja el PR colgado (un filtro `paths:` causaría eso).
 - **Un batch no se puede detener a mitad:** hay que comprobar el costo máximo antes de enviarlo.
 - **Un drift simulado puede no producir drift.** La alerta se probó con números de ejemplo, no con datos reales.
 - **El juez solo detecta los fallos que cubre su rúbrica.**
