@@ -20,16 +20,37 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # The PR merge commit and its first parent (the base branch).
+
+      # 0. The check is required, so the job always runs and reports. It only skips the paid
+      #    steps when every changed file is documentation (*.md or docs/). Any other change,
+      #    even an unexpected one, runs the eval.
+      - name: Detect changes that can affect answers
+        id: changes
+        run: |
+          git diff --name-only HEAD^1 HEAD > changed.txt
+          echo "Changed files:"; cat changed.txt
+          if grep -qvE '(\.md$|^docs/)' changed.txt; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "relevant=false" >> "$GITHUB_OUTPUT"
+            echo "## Smoke eval omitido: el PR solo cambia documentación" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - uses: actions/setup-node@v4
+        if: steps.changes.outputs.relevant == 'true'
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: steps.changes.outputs.relevant == 'true'
 
       # 1. Run the eval and save its results as JSON (and the comment as Markdown).
       # 2. Grade them against the threshold: exit code 1 when below it.
       - name: Run smoke eval
         id: eval
+        if: steps.changes.outputs.relevant == 'true'
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -39,7 +60,7 @@ jobs:
 
       # 3. Comment the results on the PR, updating the previous comment if there is one.
       - name: Comment on PR
-        if: always()
+        if: always() && steps.changes.outputs.relevant == 'true'
         uses: actions/github-script@v7
         with:
           script: |
@@ -57,7 +78,7 @@ jobs:
 
       # 4. Fail the check when the score is below the threshold or the eval could not run.
       - name: Fail if below threshold
-        if: steps.eval.outcome != 'success'
+        if: steps.changes.outputs.relevant == 'true' && steps.eval.outcome != 'success'
         run: |
           echo "Smoke eval por debajo del umbral o no ejecutado."
           exit 1
