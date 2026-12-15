@@ -4,6 +4,17 @@
 
 Lo que salió de repasar cada lección con preguntas para pensar. Complementa las notas de cada lección: aquí van las ideas que **no estaban en ellas** y los puntos que conviene **volver a revisar**.
 
+## Cómo retomar (estado al 2026-12-15)
+
+Repaso en pausa. Hecho: las 4 lecciones y el repaso mixto ([repaso-mixto.md](repaso-mixto.md)). Falta una **reevaluación**: preguntas **nuevas** (no las mismas), de razonamiento y con números, sobre los puntos que siguen con `- [ ]`. Para empezar basta con pedir "retomemos el repaso de intro-evals".
+
+Por dónde empezar, según los patrones que se repiten:
+
+1. **Hacer la cuenta antes de opinar:** regla de 3 al revés, lo medido frente a lo demostrado, y repetir un caso como segunda oportunidad (p²).
+2. **Diagnóstico concreto** (pendiente 3 veces): hipótesis → qué miro → qué resultado la confirma.
+3. **El juez:** la coincidencia suma los dos tipos de acierto; la detección se mide con malas conocidas; las falsas alarmas también cuestan.
+4. **El costo de un error:** P + (1 − a) × E, una fila a la vez.
+
 ## Lección 1 — Cuándo usar qué modelo (repaso del 2026-12-08)
 
 ### Ideas nuevas
