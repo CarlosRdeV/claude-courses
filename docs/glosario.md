@@ -74,3 +74,21 @@ Lo que se repite en todas las lecciones (provienen de Platform 101; la 5 se ampl
 | Memory store | Archivos con versiones fuera del contenedor, montados en `/mnt/memory/` |
 | Multiagente | Coordinador que delega en especialistas, cada uno con su propio contexto y los archivos compartidos |
 | Skill `claude-api` | Skill integrada en Claude Code con documentación actualizada del SDK; se activa sola o con `/claude-api` |
+| Definición de herramienta | `name` + `description` + `input_schema` (+ `input_examples` opcional). Es todo lo que Claude ve de una herramienta; nunca ve la función (Uso de herramientas) |
+| `description` (herramienta) | Texto que decide **qué** herramienta elige Claude: qué hace, cuándo usarla y cuándo no, qué significa cada parámetro y qué no devuelve (Uso de herramientas) |
+| `input_schema` | JSON Schema de los parámetros; la `description` de cada parámetro decide el **formato** de los valores; `required` marca los obligatorios (Uso de herramientas) |
+| `input_examples` | Entradas de ejemplo en la definición; sin beta; ~100 tokens cada una en **cada** solicitud; la API rechaza los inválidos salvo por `pattern` (Uso de herramientas) |
+| Herramientas superpuestas | Varias herramientas que hacen casi lo mismo; Claude tiene que adivinar. Se combinan en una sola con un parámetro (Uso de herramientas) |
+| Eval saturada | Eval donde las variantes ya sacan el 100%: no puede mostrar cuál es mejor. Hacen falta casos más difíciles (Uso de herramientas) |
+| `tool_choice` | `auto` (por defecto), `none`, `any` o `tool` (forzar). Forzar da 400 en Sonnet 5.5, Opus 5.5 y Fable 5.1+ (Uso de herramientas) |
+| `strict: true` | En la definición de la herramienta: garantiza que `input` cumpla el esquema; exige `additionalProperties: false` (Uso de herramientas) |
+| `between_tools` | `thinking: {type: "between_tools"}`: la forma de apagar el pensamiento en Sonnet 5.5, donde `disabled` da 400 (Uso de herramientas) |
+| Respaldo ante rechazos (`fallbacks`) | Si el modelo rechaza la solicitud por seguridad, la API la reenvía a otro modelo en la misma llamada; se ve en `usage.iterations` (Uso de herramientas) |
+| Prompt de sistema de herramientas | Tokens que la API agrega sola cuando hay `tools`: 286 en Sonnet/Opus 5.5, 354 en Sonnet 5 (Uso de herramientas) |
+| Uso estricto de herramientas (`strict: true`) | Muestreo restringido por gramática: la entrada de la herramienta siempre cumple el esquema (salvo rechazo, `max_tokens` o mayúsculas en `enum`/`const`). Va en el nivel superior de la herramienta (Uso de herramientas) |
+| Gramática | Reglas compiladas desde el JSON Schema que dicen qué tokens pueden venir en cada punto; se compila la primera vez y queda en caché 24 h (Uso de herramientas) |
+| Muestreo restringido por gramática | Al generar, el modelo solo puede elegir tokens que la gramática permite (Uso de herramientas) |
+| Validador | Código del backend que revisa cada llamada (Pydantic, Zod). Es la fuente de las reglas: el esquema se genera desde él (Uso de herramientas) |
+| Esquema generado | JSON Schema que sale del validador (`z.toJSONSchema`, `model_json_schema`); evita que el esquema y el validador se desvíen (Uso de herramientas) |
+| Campo anulable | Acepta un valor o `null` (`.nullable()`, `str \| None`); genera `anyOf`. Máximo 16 por solicitud con `strict` (Uso de herramientas) |
+| Límites (*bounds*) | `minimum`, `maximum`, `minLength`, `maxLength`… No van en un esquema `strict`: van en el validador y en la descripción (Uso de herramientas) |
