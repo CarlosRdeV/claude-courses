@@ -92,3 +92,11 @@ Lo que se repite en todas las lecciones (provienen de Platform 101; la 5 se ampl
 | Esquema generado | JSON Schema que sale del validador (`z.toJSONSchema`, `model_json_schema`); evita que el esquema y el validador se desvíen (Uso de herramientas) |
 | Campo anulable | Acepta un valor o `null` (`.nullable()`, `str \| None`); genera `anyOf`. Máximo 16 por solicitud con `strict` (Uso de herramientas) |
 | Límites (*bounds*) | `minimum`, `maximum`, `minLength`, `maxLength`… No van en un esquema `strict`: van en el validador y en la descripción (Uso de herramientas) |
+| Llamadas paralelas a herramientas | Varios bloques `tool_use` en una sola respuesta; están activadas por defecto (`disable_parallel_tool_use: true` las apaga) (Uso de herramientas) |
+| `is_error` | Campo del `tool_result` que marca una herramienta fallida; el `content` dice qué pasó y qué intentar. El bucle sigue (Uso de herramientas) |
+| `Promise.all` / `Promise.allSettled` | En TS, ejecutan promesas a la vez; `all` rechaza en cuanto una falla y se pierden las demás, `allSettled` espera a todas (Uso de herramientas) |
+| Streaming (SSE) | La respuesta llega por partes como eventos (`content_block_start` → `content_block_delta` → `content_block_stop`); no acelera la respuesta, mejora lo que ve el usuario mientras espera (Uso de herramientas) |
+| `input_json_delta` | Fragmento de la entrada de una herramienta (`partial_json`) durante el streaming; no es JSON válido hasta el final del bloque (Uso de herramientas) |
+| `finalMessage()` | En un stream, devuelve el `Message` completo, igual al de `create`; en Python, `get_final_message()` (Uso de herramientas) |
+| Línea de estado | La única línea que muestra la interfaz mientras el usuario espera; se actualiza con el nombre de la herramienta traducido (`STATUS`) (Uso de herramientas) |
+| `eager_input_streaming` | Campo de la herramienta que manda su entrada sin que la API la guarde y valide primero; hay que validarla en el cliente (Uso de herramientas) |
