@@ -1,6 +1,6 @@
 # Lección 2 — Uso estricto de herramientas: deja de rechazar tus propias llamadas
 
-[← Anterior](01-herramientas-que-claude-elige.md) · [Índice](README.md) · Siguiente → _(pendiente)_
+[← Anterior](01-herramientas-que-claude-elige.md) · [Índice](README.md) · [Siguiente →](03-llamadas-paralelas.md)
 
 ## Objetivo
 

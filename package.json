@@ -34,6 +34,8 @@
     "evals:drift": "tsx --env-file=.env.local src/intro-evals/prod/drift.ts",
     "typecheck": "tsc --noEmit",
     "tools:pick": "tsx --env-file=.env.local src/tool-use/l1/eval.ts",
-    "tools:strict": "tsx --env-file=.env.local src/tool-use/l2/strict.ts"
+    "tools:strict": "tsx --env-file=.env.local src/tool-use/l2/strict.ts",
+    "tools:parallel": "tsx --env-file=.env.local src/tool-use/l3/parallel.ts",
+    "tools:stream": "tsx --env-file=.env.local src/tool-use/l4/stream.ts"
   }
 }
