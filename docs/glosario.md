@@ -100,3 +100,13 @@ Lo que se repite en todas las lecciones (provienen de Platform 101; la 5 se ampl
 | `finalMessage()` | En un stream, devuelve el `Message` completo, igual al de `create`; en Python, `get_final_message()` (Uso de herramientas) |
 | Línea de estado | La única línea que muestra la interfaz mientras el usuario espera; se actualiza con el nombre de la herramienta traducido (`STATUS`) (Uso de herramientas) |
 | `eager_input_streaming` | Campo de la herramienta que manda su entrada sin que la API la guarde y valide primero; hay que validarla en el cliente (Uso de herramientas) |
+| Ejecución de código | Herramienta de servidor (`code_execution_YYYYMMDD`): Claude escribe Python o bash, lo ejecuta en un contenedor de Anthropic y responde a partir de lo que imprime; sin controlador ni `tool_result` (Uso de herramientas) |
+| Herramienta de servidor | Herramienta que corre en la infraestructura de Anthropic (ejecución de código, búsqueda web…): se declara en `tools` y su bucle ocurre dentro de una sola llamada (Uso de herramientas) |
+| Files API | `client.files.upload/delete/list`: sube un archivo una vez y lo referencias por `file_id`; ya es GA, sin header beta; subir y borrar es gratis (Uso de herramientas) |
+| `container_upload` | Bloque del mensaje del usuario `{type: "container_upload", file_id}` que copia un archivo de la Files API al contenedor (en `$INPUT_DIR`) (Uso de herramientas) |
+| `pause_turn` | `stop_reason` cuando la API pausa un turno largo de herramientas de servidor: reenvía el contenido sin cambios, con el mismo `container`, y sin agregar "continúa" (Uso de herramientas) |
+| Búsqueda web | Herramienta de servidor (`web_search_YYYYMMDD`, `name: web_search`): Claude busca mientras trabaja y responde con citas; $10 por cada 1 000 búsquedas, más los resultados como tokens de entrada (Uso de herramientas) |
+| `allowed_domains` | Lista de dominios simples (`csagroup.org`, sin `https://` ni `*`) a la que se limitan los resultados de búsqueda; incluye subdominios y no se combina con `blocked_domains` (Uso de herramientas) |
+| Filtrado dinámico | En `web_search_20260209`+, Claude ejecuta código que filtra los resultados antes de que entren al contexto: unas 4 veces menos tokens por búsqueda, pero en las pruebas no devolvió citas (Uso de herramientas) |
+| `web_search_result_location` | Cita en `text.citations` con `url`, `title` y `cited_text`; esos campos no cuentan como tokens (Uso de herramientas) |
+| `max_uses` | Límite de búsquedas por turno en la herramienta de búsqueda web; las fallidas cuentan para el límite, pero no se cobran (Uso de herramientas) |
