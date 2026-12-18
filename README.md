@@ -8,7 +8,7 @@ Prácticas en **TypeScript** y notas de estudio en **español** de los cursos de
 |---|---|---|---|---|
 | Claude Platform 101 | ✅ Terminado (12 lecciones + quiz) | [docs/platform-101/](docs/platform-101/README.md) | `src/platform-101/` | `101:` |
 | Introducción a las evaluaciones | ✅ Terminado (4 lecciones + quiz 11/12, insignia) · 🔁 repaso en pausa, falta la reevaluación | [docs/intro-evals/](docs/intro-evals/README.md) | `src/intro-evals/` | `evals:` |
-| Uso de herramientas con la Messages API | 🚧 En curso (6/9 lecciones) | [docs/tool-use/](docs/tool-use/README.md) | `src/tool-use/` | `tools:` |
+| Uso de herramientas con la Messages API | 🚧 En curso (8/9 lecciones) | [docs/tool-use/](docs/tool-use/README.md) | `src/tool-use/` | `tools:` |
 
 Compartido entre todos los cursos: [glosario e ideas transversales](docs/glosario.md).
 

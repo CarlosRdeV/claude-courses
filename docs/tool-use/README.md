@@ -18,12 +18,12 @@ Notas de estudio del curso, una por lección. Cada archivo resume conceptos, dec
 | 4 | Llamadas a herramientas con streaming | ✅ Completada | [04-streaming-de-herramientas.md](04-streaming-de-herramientas.md) | `src/tool-use/l4/` |
 | 5 | Ejecución de código | ✅ Completada | [05-ejecucion-de-codigo.md](05-ejecucion-de-codigo.md) | `src/tool-use/l5/` |
 | 6 | Búsqueda web | ✅ Completada | [06-busqueda-web.md](06-busqueda-web.md) | `src/tool-use/l6/` |
-| 7 | _(pendiente)_ | ⏳ | — | — |
-| 8 | _(pendiente)_ | ⏳ | — | — |
+| 7 | Computer use | ✅ Completada | [07-computer-use.md](07-computer-use.md) | `src/tool-use/l7/` |
+| 8 | Reducir el costo: llamada programática y caché | ✅ Completada | [08-reducir-costo.md](08-reducir-costo.md) | `src/tool-use/l8/` |
 | 9 | _(pendiente)_ | ⏳ | — | — |
 | — | Cuestionario | ⏳ | — | — |
 
-**Dónde me quedé:** lecciones 1–6 terminadas (L1–L2 en el PR #7; L3–L4 en el PR #8; L5–L6 en la rama `curso-tool-use-l5-l6`). L1: la eval de selección de herramientas dio `lite` 20/30 → `full` 30/30 con Sonnet 5.5; los `input_examples` enseñan la forma pero no las reglas. L2 (Haiku 5.5): esquema a mano → 100/100 rechazadas, aun con `strict`; esquema generado desde Zod → 0/100. L3: herramientas en paralelo, 15.6 → 9.4 s. L4: con streaming, la primera señal llega a los 0.7 s en vez de los 7 s; la respuesta tarda lo mismo; `eager_input_streaming` no cambió la latencia con 250 palabras. L5: ejecución de código sobre 12 CSV (Files API + `container_upload`): respuesta correcta en una sola llamada, unos $0.03, contra unos 1.79 M tokens si se pegaran los CSV; `20260120` y `20260521` dieron lo mismo. L6: búsqueda web con `allowed_domains`. Sonnet 5.5 no buscó hasta que el prompt lo exigió. El filtrado dinámico gastó unas 4 veces menos tokens por búsqueda, pero no devolvió citas; sin la lista de dominios aparecieron 20 sitios no oficiales. Modelos: Sonnet 5.5 / Haiku 5.5 en vez de los del curso. Gasto acumulado: **~$1.79** (L1 $0.71, L2 $0.08, L3 $0.15, L4 $0.09, L5 $0.07, L6 $0.69). Siguiente: lección 7.
+**Dónde me quedé:** lecciones 1–8 terminadas (L1–L2 en el PR #7; L3–L4 en el PR #8; L5–L6 en el PR #9; L7–L8 en la rama `curso-tool-use-l7-l8`). L1: la eval de selección de herramientas dio `lite` 20/30 → `full` 30/30 con Sonnet 5.5; los `input_examples` enseñan la forma pero no las reglas. L2 (Haiku 5.5): esquema a mano → 100/100 rechazadas, aun con `strict`; esquema generado desde Zod → 0/100. L3: herramientas en paralelo, 15.6 → 9.4 s. L4: con streaming, la primera señal llega a los 0.7 s en vez de los 7 s; la respuesta tarda lo mismo; `eager_input_streaming` no cambió la latencia con 250 palabras. L5: ejecución de código sobre 12 CSV (Files API + `container_upload`): respuesta correcta en una sola llamada, unos $0.03, contra unos 1.79 M tokens si se pegaran los CSV; `20260120` y `20260521` dieron lo mismo. L6: búsqueda web con `allowed_domains`. Sonnet 5.5 no buscó hasta que el prompt lo exigió. El filtrado dinámico gastó unas 4 veces menos tokens por búsqueda, pero no devolvió citas; sin la lista de dominios aparecieron 20 sitios no oficiales. L7: computer use sobre PlotDesk (app Tk en Docker, `--network none`) con el toolset del SDK y `confirm`: 7 acciones como en el curso; la nota inyectada no funcionó; Claude llamó a `wait` aunque estaba deshabilitado, e implementarlo bajó de 5 a 4 turnos (−17 %); Haiku 5.5 lo hizo por $0.002. L8: 40 hojas de horas, 41 llamadas: bucle clásico de una llamada por solicitud = 42 solicitudes y 1.71 M tokens; con caché del historial, 88 % más barato; con llamadas en paralelo, 3 solicitudes ($0.21); con llamada programática, 3 solicitudes y 9.4K tokens ($0.024). Caché de 14 herramientas: −78 % con el punto en la última herramienta, pero la caché automática salió +25 % (con preguntas sueltas, todo fue escritura). Sonnet 5.5: lectura de caché a 0.05× y mínimo de 512 tokens. Modelos: Sonnet 5.5 / Haiku 5.5 en vez de los del curso. Gasto acumulado: **~$3.01** (L1 $0.71, L2 $0.08, L3 $0.15, L4 $0.09, L5 $0.07, L6 $0.69, L7 $0.18, L8 $1.04). Siguiente: lección 9.
 
 ## Comandos del curso
 
@@ -58,6 +58,16 @@ Prefijo npm: `tools:`. Código en `src/tool-use/`.
 | `npm run tools:websearch -- probe` | Formatos válidos de `allowed_domains` con `countTokens` (lección 6) | gratis |
 | `npm run tools:websearch -- estimate` | Tokens de la primera llamada en los 4 modos (lección 6) | gratis |
 | `npm run tools:websearch -- run --run --modes=course,new,basic,open` | Verifica 4 referencias con búsqueda web: versiones, sin filtrado y sin lista de dominios; tope de $1.50 (`--prompt=loose` para la versión sin la instrucción de buscar) (lección 6) | ~$0.62 |
+| `npm run tools:computer -- build` | Construye la imagen Docker `plotdesk-desktop` (lección 7) | gratis |
+| `npm run tools:computer -- shot [--inject]` | Captura de PlotDesk y prueba del backend sin Claude (lección 7) | gratis |
+| `npm run tools:computer -- estimate` | `countTokens`: toolset + tarea, tokens por captura (lección 7) | gratis |
+| `npm run tools:computer -- run --run` | Exporta el PDF con computer use (`--model=claude-haiku-5-5`, `--inject`, `--operator=auto\|all\|ask`, `--no-wait`) (lección 7) | ~$0.035 (Haiku ~$0.002) |
+| `npm run tools:ptc -- truth` | Respuesta correcta y trampa del 70.0 % (lección 8) | gratis |
+| `npm run tools:ptc -- estimate` | `countTokens` y proyección de `seq`, `classic` y `ptc` (lección 8) | gratis |
+| `npm run tools:ptc -- run --mode=ptc\|classic\|seq` | Misma pregunta por modo (`--cache`, `--model=claude-haiku-5-5`, `--budget`) (lección 8) | ptc $0.024 · classic $0.21 · seq+caché $0.40 · seq Haiku $0.17 |
+| `npm run tools:cache -- estimate` | Tokens de las 14 herramientas y costo esperado (lección 8) | gratis |
+| `npm run tools:cache -- run` | 8 preguntas: sin caché, punto en la última herramienta y caché automática (lección 8) | ~$0.20 |
+| `npm run tools:cache -- probe` | Mínimo de prefijo y efecto de editar una herramienta (lección 8) | ~$0.03 |
 | `npm run typecheck` | Revisión de tipos TypeScript | gratis |
 
 ## Ideas transversales y glosario

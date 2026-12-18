@@ -38,6 +38,9 @@
     "tools:parallel": "tsx --env-file=.env.local src/tool-use/l3/parallel.ts",
     "tools:stream": "tsx --env-file=.env.local src/tool-use/l4/stream.ts",
     "tools:codeexec": "tsx --env-file=.env.local src/tool-use/l5/codeexec.ts",
-    "tools:websearch": "tsx --env-file=.env.local src/tool-use/l6/websearch.ts"
+    "tools:websearch": "tsx --env-file=.env.local src/tool-use/l6/websearch.ts",
+    "tools:computer": "tsx --env-file=.env.local src/tool-use/l7/computeruse.ts",
+    "tools:ptc": "tsx --env-file=.env.local src/tool-use/l8/ptc.ts",
+    "tools:cache": "tsx --env-file=.env.local src/tool-use/l8/cache.ts"
   }
 }

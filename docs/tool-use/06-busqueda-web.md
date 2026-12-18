@@ -1,6 +1,6 @@
 # Lección 6 — Búsqueda web: respuestas de los sitios en los que confías
 
-[← Anterior](05-ejecucion-de-codigo.md) · [Índice](README.md) · Siguiente → _(pendiente)_
+[← Anterior](05-ejecucion-de-codigo.md) · [Índice](README.md) · [Siguiente →](07-computer-use.md)
 
 ## Objetivo
 

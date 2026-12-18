@@ -110,3 +110,15 @@ Lo que se repite en todas las lecciones (provienen de Platform 101; la 5 se ampl
 | Filtrado dinámico | En `web_search_20260209`+, Claude ejecuta código que filtra los resultados antes de que entren al contexto: unas 4 veces menos tokens por búsqueda, pero en las pruebas no devolvió citas (Uso de herramientas) |
 | `web_search_result_location` | Cita en `text.citations` con `url`, `title` y `cited_text`; esos campos no cuentan como tokens (Uso de herramientas) |
 | `max_uses` | Límite de búsquedas por turno en la herramienta de búsqueda web; las fallidas cuentan para el límite, pero no se cobran (Uso de herramientas) |
+| Computer use | Herramienta del cliente: Claude pide capturas, clics y texto, y tu programa los ejecuta en un escritorio; para software sin API, MCP ni CLI (Uso de herramientas) |
+| `computer_toolset_20260801` | Versión actual (GA) de computer use: una entrada en `tools`, sin `name` ni tamaño de pantalla, con 17 miembros (`screenshot`, `left_click`, `type`, `wait`…) que se apagan con `configs` (Uso de herramientas) |
+| Toolset (clase del SDK) | `BetaAbstractComputerToolset20260801`: la subclasificas, implementas solo los miembros que necesitas y el resto se envía deshabilitado; se pasa al Tool Runner en `tools` (Uso de herramientas) |
+| `confirm` | Función que el toolset llama antes de cada acción; `true` la ejecuta. Ve la acción y su entrada, no la pantalla. Obligatoria si `type`, `key` o `hold_key` están activos (Uso de herramientas) |
+| Backend (computer use) | Tu propio envoltorio sobre lo que controla el escritorio (VNC, xdotool…); en la práctica, `docker exec` con xdotool e ImageMagick (Uso de herramientas) |
+| Browser use | `browser_toolset_20260801`: como computer use, pero lee y actúa sobre la página web directamente; mejor opción si la tarea no sale del navegador (Uso de herramientas) |
+| Llamada programática a herramientas (PTC) | Claude escribe un script que llama a tus herramientas desde el contenedor de ejecución de código; los resultados van al script, no al contexto, y no se cobran como tokens (Uso de herramientas) |
+| `allowed_callers` | Campo de una herramienta que dice quién puede llamarla: `direct` (Claude) o `code_execution_20260120` (el script). No es una frontera de seguridad (Uso de herramientas) |
+| `caller` | Campo del bloque `tool_use` que indica de dónde vino la llamada: `{type: "direct"}` o `{type: "code_execution_20260120", tool_id}` (Uso de herramientas) |
+| Punto de caché | Bloque con `cache_control`: se cachea todo el prefijo hasta ahí. En la última herramienta cubre toda la lista (Uso de herramientas) |
+| Caché automática | `cache_control` a nivel de solicitud: la API pone el punto al final del último mensaje. Útil si la conversación crece; con preguntas sueltas solo escribe (Uso de herramientas) |
+| `cache_read_input_tokens` / `cache_creation_input_tokens` | Tokens leídos de la caché (0.05× en Sonnet 5.5) y escritos en ella (1.25×, 2× con 1 h); `input_tokens` no los incluye (Uso de herramientas) |
