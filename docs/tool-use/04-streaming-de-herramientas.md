@@ -1,6 +1,6 @@
 # Lección 4 — Llamadas a herramientas con streaming: no más spinners congelados
 
-[← Anterior](03-llamadas-paralelas.md) · [Índice](README.md) · Siguiente → _(pendiente)_
+[← Anterior](03-llamadas-paralelas.md) · [Índice](README.md) · [Siguiente →](05-ejecucion-de-codigo.md)
 
 ## Objetivo
 
